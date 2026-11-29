@@ -457,6 +457,9 @@ Before treating results as final: benchmark revision matches the pin; baseline
 versions/commits fixed and recorded; same model/decoding across methods; same
 task subset/split per method; logs and task-level results retained.
 
+#### Main-evaluation repetitions
+For the main evaluation, the same trained checkpoint for each seed was kept fixed across repeated evaluation executions. Each execution reran the pinned tasks through the benchmark runtime and evaluator. We retained a separate record for each `(method, benchmark, seed, task_id, repeat_index)` and aggregated the four executions per AgentBench task and five per task for GAIA, WebArena, and SWE-Bench. This yielded 200 task-execution outcomes per seed and benchmark.
+
 ---
 
 ## 5. One-Command Reproduction
