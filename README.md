@@ -458,7 +458,7 @@ versions/commits fixed and recorded; same model/decoding across methods; same
 task subset/split per method; logs and task-level results retained.
 
 #### Main-evaluation repetitions
-For the main evaluation, the same trained checkpoint for each seed was kept fixed across repeated evaluation executions. Each execution reran the pinned tasks through the benchmark runtime and evaluator. We retained a separate record for each `(method, benchmark, seed, task_id, repeat_index)` and aggregated the four executions per AgentBench task and five per task for GAIA, WebArena, and SWE-Bench. This yielded 200 task-execution outcomes per seed and benchmark.
+For the main evaluation, we manually launched the evaluation procedure in separate executions rather than relying on an internal repetition loop in `run_main.py`. For each seed, we reused the same trained checkpoint without updating its parameters between evaluation executions. Each execution reran the same pinned tasks through the benchmark runtime and evaluator. We retained a separate record for each `(method, benchmark, seed, task_id, repeat_index)` and aggregated four executions per AgentBench task and five executions per task for GAIA, WebArena, and SWE-Bench. This yielded 200 task-execution outcomes per seed and benchmark.
 
 ---
 
